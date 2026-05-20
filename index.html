@@ -469,8 +469,8 @@ let alertLog = [
    ok:138,fail:4,total:142,group:'All congregation',isNew:false,
    ackSafe:112,ackAssist:3,ackNone:23,
    assistList:[
-     {name:'Edna Cartwright', phone:'07 555 0109', note:'Replied 2 — needs assistance', time:'7:44am'},
-     {name:'Bert Morrison',   phone:'07 555 0110', note:'Replied 2 — needs assistance', time:'7:46am'},
+     {name:'Dorothy Clarke', phone:'07 555 0109', note:'Replied 2 — needs assistance', time:'7:44am'},
+     {name:'Harold Thompson',   phone:'07 555 0110', note:'Replied 2 — needs assistance', time:'7:46am'},
      {name:'Unknown +6421988765', phone:'+6421 555 0111', note:'Replied 2 — needs assistance', time:'7:51am'},
    ]},
   {cat:'medical',level:'red',emoji:'🏥',type:'Medical — First aid response',time:'Wed 7 May, 10:18am',
@@ -501,7 +501,7 @@ document.getElementById('logo-desktop').src = LOGO_URI;
 const SETTINGS_HTML = `<div class="section-label" style="margin-top:16px;">Sender identity</div>
 <div class="settings-block"><div class="settings-row"><div><div class="settings-label">Sender prefix</div><div class="settings-sub">Start of every alert</div></div><div class="settings-val">HTT ALERT:</div></div><div class="settings-row"><div><div class="settings-label">Church number</div><div class="settings-sub">Twilio sender number</div></div><div class="settings-val muted">(07) 578 7718</div></div><div class="settings-row"><div><div class="settings-label">Email</div><div class="settings-sub">Delivery reports</div></div><div class="settings-val muted">office@holytrinitytauranga.com</div></div></div>
 <div class="section-label">Authorised senders</div>
-<div class="settings-block"><div class="settings-row"><div><div class="settings-label">Nigel Dixon — Vicar</div><div class="settings-sub">All categories</div></div><span class="role-badge role-admin">Admin</span></div><div class="settings-row"><div><div class="settings-label">Fiona Dmello — Vicar</div><div class="settings-sub">All categories</div></div><span class="role-badge role-admin">Admin</span></div><div class="settings-row"><div><div class="settings-label">Safety Team Lead</div><div class="settings-sub">Safety, Lockdown, Medical</div></div><span class="role-badge role-limited">Limited</span></div><div class="settings-row"><div><div class="settings-label">Parish Administrator</div><div class="settings-sub">Weather &amp; Closure</div></div><span class="role-badge role-limited">Limited</span></div></div>
+<div class="settings-block"><div class="settings-row"><div><div class="settings-label">James Fletcher — Vicar</div><div class="settings-sub">All categories</div></div><span class="role-badge role-admin">Admin</span></div><div class="settings-row"><div><div class="settings-label">Sarah Mitchell — Vicar</div><div class="settings-sub">All categories</div></div><span class="role-badge role-admin">Admin</span></div><div class="settings-row"><div><div class="settings-label">Safety Team Lead</div><div class="settings-sub">Safety, Lockdown, Medical</div></div><span class="role-badge role-limited">Limited</span></div><div class="settings-row"><div><div class="settings-label">Parish Administrator</div><div class="settings-sub">Weather &amp; Closure</div></div><span class="role-badge role-limited">Limited</span></div></div>
 <div class="section-label">Options</div>
 <div class="settings-block"><div class="settings-row"><div><div class="settings-label">Require confirmation</div><div class="settings-sub">Preview before every send</div></div><label class="toggle"><input type="checkbox" checked><div class="toggle-slider"></div></label></div><div class="settings-row"><div><div class="settings-label">Delivery reports</div><div class="settings-sub">Email after each alert</div></div><label class="toggle"><input type="checkbox" checked><div class="toggle-slider"></div></label></div><div class="settings-row"><div><div class="settings-label">Phone-tree prompt</div><div class="settings-sub">Remind to call non-SMS members</div></div><label class="toggle"><input type="checkbox" checked><div class="toggle-slider"></div></label></div><div class="settings-row"><div><div class="settings-label">Quarterly test alert</div><div class="settings-sub">Auto test to Staff, 1st Sunday</div></div><label class="toggle"><input type="checkbox"><div class="toggle-slider"></div></label></div><div class="settings-row"><div><div class="settings-label">Opt-out footer</div><div class="settings-sub">Append "Reply STOP to opt out"</div></div><label class="toggle"><input type="checkbox" checked><div class="toggle-slider"></div></label></div><div class="settings-row"><div><div class="settings-label">Dark mode</div><div class="settings-sub">For low-light emergency use</div></div><label class="toggle"><input type="checkbox" id="dark-toggle" onchange="toggleDark()"><div class="toggle-slider"></div></label></div></div>
 <div class="section-label">Emergency contacts</div>
@@ -667,16 +667,16 @@ function sendTest(){ showToast('Test message sent to your phone'); }
 
 // ── Contacts ───────────────────────────────────────────────────────────────
 let contacts = [
-  {name:'Nigel Dixon',       phone:'027 555 0101',group:'staff',  sms:true},
-  {name:'Fiona Dmello',      phone:'027 555 0102',group:'staff',  sms:true},
-  {name:'Margaret Williams', phone:'027 555 0103',group:'warden', sms:true},
-  {name:'John Patterson',    phone:'021 555 0104',group:'safety', sms:true},
-  {name:'Helen Brownlie',    phone:'027 555 0105',group:'all',    sms:true},
-  {name:'Robert Tane',       phone:'021 555 0106',group:'all',    sms:true},
-  {name:'Sandra Marsh',      phone:'027 555 0107',group:'warden', sms:true},
-  {name:'David Kim',         phone:'021 555 0108',group:'safety', sms:true},
-  {name:'Edna Cartwright',   phone:'07 555 0109', group:'all',    sms:false},
-  {name:'Bert Morrison',     phone:'07 555 0110', group:'all',    sms:false},
+  {name:'James Fletcher',       phone:'027 555 0101',group:'staff',  sms:true},
+  {name:'Sarah Mitchell',      phone:'027 555 0102',group:'staff',  sms:true},
+  {name:'Anne Patterson', phone:'027 555 0103',group:'warden', sms:true},
+  {name:'Mark Wilson',    phone:'021 555 0104',group:'safety', sms:true},
+  {name:'Ruth Anderson',    phone:'027 555 0105',group:'all',    sms:true},
+  {name:'Peter Henare',       phone:'021 555 0106',group:'all',    sms:true},
+  {name:'Carol Bennett',      phone:'027 555 0107',group:'warden', sms:true},
+  {name:'Thomas Park',         phone:'021 555 0108',group:'safety', sms:true},
+  {name:'Dorothy Clarke',   phone:'07 555 0109', group:'all',    sms:false},
+  {name:'Harold Thompson',     phone:'07 555 0110', group:'all',    sms:false},
 ];
 
 function updateStats(cx) {
